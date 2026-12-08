@@ -1,11 +1,127 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ATLAS</title>
+  <meta charset="UTF-8">
+  <title>ACCÈS SYSTÈME // TERMINAL</title>
+  <style>
+    body {
+      background-color: #050505;
+      color: #00ff41;
+      font-family: 'Courier New', Courier, monospace;
+      margin: 0;
+      padding: 20px;
+      overflow: hidden;
+      text-shadow: 0 0 5px #00ff41;
+    }
+    .header {
+      border-bottom: 1px solid #00ff41;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+      height: 80vh;
+    }
+    .box {
+      border: 1px solid #00ff41;
+      padding: 15px;
+      background: rgba(0, 255, 65, 0.03);
+      overflow-y: auto;
+    }
+    .alert {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #000;
+      border: 3px solid #ff003c;
+      color: #ff003c;
+      text-shadow: 0 0 8px #ff003c;
+      padding: 30px 50px;
+      font-size: 2rem;
+      font-weight: bold;
+      display: none;
+      animation: blink 0.8s infinite;
+    }
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+    .bar-container {
+      width: 100%;
+      border: 1px solid #00ff41;
+      height: 20px;
+      margin: 10px 0;
+    }
+    .bar {
+      height: 100%;
+      background-color: #00ff41;
+      width: 0%;
+      transition: width 0.2s;
+    }
+  </style>
 </head>
 <body>
-  <h1>ATLAS</h1>
+
+  <div class="header">
+    <span>CONNEXION : PROXY_TOR_99.42.18.01</span>
+    <span>STATUT : INFILTRATION EN COURS...</span>
+  </div>
+
+  <div class="grid">
+    <div class="box" id="terminal"></div>
+    <div class="box">
+      <h3>DÉCRYPTAGE CLÉ RSA-4096</h3>
+      <div class="bar-container"><div class="bar" id="bar1"></div></div>
+      <p id="percent">0%</p>
+      <hr style="border-color: #00ff41;">
+      <h3>NOEUDS ACTIFS</h3>
+      <p>[OK] SERVEUR_CENTRAL_PARIS</p>
+      <p>[OK] PARE-FEU_CONTOURNÉ</p>
+      <p>[..] EXTRACTION_BASE_DONNÉES</p>
+    </div>
+  </div>
+
+  <div class="alert" id="alertBox">ACCÈS AUTORISÉ</div>
+
+  <script>
+    const terminal = document.getElementById('terminal');
+    const bar = document.getElementById('bar1');
+    const percent = document.getElementById('percent');
+    const alertBox = document.getElementById('alertBox');
+
+    const lines = [
+      "Initialisation du protocole SSH...",
+      "Recherche de failles sur le port 443...",
+      "Injection SQL réussie : bypass_auth = TRUE",
+      "Récupération des paquets chiffrés...",
+      "0x004F8A : 48 65 6C 6C 6F 20 57 6F 72 6C 64",
+      "0x004F8B : 89 50 4E 47 0D 0A 1A 0A 00 00 00",
+      "Désactivation de la traçabilité IP...",
+      "Téléchargement de archive_confidentielle.zip..."
+    ];
+
+    let progress = 0;
+
+    setInterval(() => {
+      const p = document.createElement('div');
+      const randomLine = lines[Math.floor(Math.random() * lines.length)];
+      p.textContent = `> [${new Date().toLocaleTimeString()}] ${randomLine}`;
+      terminal.appendChild(p);
+      terminal.scrollTop = terminal.scrollHeight;
+
+      if (progress < 100) {
+        progress += Math.floor(Math.random() * 5) + 1;
+        if (progress > 100) progress = 100;
+        bar.style.width = progress + '%';
+        percent.textContent = progress + '%';
+      } else {
+        alertBox.style.display = 'block';
+      }
+    }, 300);
+  </script>
 </body>
 </html>
