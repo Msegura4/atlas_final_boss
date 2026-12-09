@@ -59,30 +59,25 @@
       background-color: #00ff41;
       width: 100%;
     }
-    .spinning-faces {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      width: 120px;
-      height: 120px;
-    }
     .face {
-      position: absolute;
-      width: 120px;
-      height: 120px;
+      position: fixed;
+      width: 130px;
+      height: 130px;
       object-fit: contain;
-      animation: spin 2s linear infinite;
-      transform-origin: center center;
+      animation: spin 1.5s linear infinite;
     }
-    .face:nth-child(2) {
-      animation-delay: -1s;
+    .face1 {
+      bottom: 30px;
+      left: 30px;
+    }
+    .face2 {
+      top: 80px;
+      right: 30px;
+      animation-duration: 2s;
     }
     @keyframes spin {
-      0%   { opacity: 1; transform: rotate(0deg) scale(1); }
-      49%  { opacity: 1; }
-      50%  { opacity: 0; transform: rotate(180deg) scale(1); }
-      51%  { opacity: 0; }
-      100% { opacity: 0; transform: rotate(360deg) scale(1); }
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
     }
   </style>
 </head>
@@ -107,10 +102,8 @@
     </div>
   </div>
 
-  <div class="spinning-faces">
-    <img class="face" src="IMG_0076.PNG" alt="face1">
-    <img class="face" src="IMG_0076 (1).PNG" alt="face2">
-  </div>
+  <img class="face face1" src="IMG_0076.PNG" alt="face1">
+  <img class="face face2" src="IMG_0076 (1).PNG" alt="face2">
 
   <div class="alert" id="alertBox">GAME OVER - YOU KNOW ATLAS WIN<br><span style="font-size: 1.2rem;">(pas très jolie l'historique du navigateur...)</span></div>
 
