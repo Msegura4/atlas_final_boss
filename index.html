@@ -59,6 +59,31 @@
       background-color: #00ff41;
       width: 100%;
     }
+    .spinning-faces {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 120px;
+      height: 120px;
+    }
+    .face {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      animation: spin 2s linear infinite;
+      transform-origin: center center;
+    }
+    .face:nth-child(2) {
+      animation-delay: -1s;
+    }
+    @keyframes spin {
+      0%   { opacity: 1; transform: rotate(0deg) scale(1); }
+      49%  { opacity: 1; }
+      50%  { opacity: 0; transform: rotate(180deg) scale(1); }
+      51%  { opacity: 0; }
+      100% { opacity: 0; transform: rotate(360deg) scale(1); }
+    }
   </style>
 </head>
 <body>
@@ -80,6 +105,11 @@
       <p>[OK] PARE-FEU_CONTOURNÉ</p>
       <p>[OK] EXTRACTION_BASE_DONNÉES</p>
     </div>
+  </div>
+
+  <div class="spinning-faces">
+    <img class="face" src="IMG_0076.PNG" alt="face1">
+    <img class="face" src="IMG_0076 (1).PNG" alt="face2">
   </div>
 
   <div class="alert" id="alertBox">GAME OVER - YOU KNOW ATLAS WIN<br><span style="font-size: 1.2rem;">(pas très jolie l'historique du navigateur...)</span></div>
